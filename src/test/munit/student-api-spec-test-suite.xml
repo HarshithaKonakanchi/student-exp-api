@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="student-api-spec-test-suite.xml" />
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest1" doc:id="8f9489e4-beaf-4061-a5e6-c55b2e50c722" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="a66283b4-61a5-468a-8d33-48f981d16cab" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="request-to-sapi-courseList" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="98dc715e-093d-4117-911c-aa5c51ed0156" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_Request_configuration_sapi" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to courseList" doc:id="f20e2182-76ea-4725-a58e-491ae0aab175" name="get:\courseList:student-exp-api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="90c373a1-2fec-48e7-8cef-ffac64ef5251" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest" doc:id="cb0def4d-9f1f-422e-8ecc-5166d5389477" description="Test">
+		<munit:behavior>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="04ffd734-ef23-4988-858d-f4f8d880d47e" processor="apikit:router">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="7f81dfae-937b-4558-99dc-23894fe7fb40" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="ea4af739-ff0c-44e3-80c2-def4ba4069a7" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest2" doc:id="3456822a-eb6b-4bf0-8dc0-73dcca3c79d5" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="c96e4e14-2c6d-4189-99dd-e5cdcf59082b" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="request-to-sapi-listOfCoursesEnrolled" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="749c2be8-873b-4d19-b1be-6f5abc9f8ea2" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_Request_configuration_papi" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to listOfCoursesEnrolled" doc:id="204a6ad3-125a-475a-b090-88128ae75ede" name="get:\listOfCoursesEnrolled\(studentId):student-exp-api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="9d9dcb28-8acf-4649-abbe-b4d895c18f50" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest3" doc:id="74ff94e9-54f9-489b-81da-9231f7736658" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="b2e1aae8-282c-4e4b-937b-597b294f246a" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="request-to-papi-listOfStudentsEnrolled" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="60f4319d-b260-4350-82df-874c9ff96977" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_Request_configuration_papi" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to listOfStudentsEnrolled" doc:id="b523453b-1104-47c4-9121-0f05f43dd969" name="get:\listOfStudentsEnrolled\(courseId):student-exp-api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="c0c4ea53-cfd4-4bad-b417-1ed422ebcff3" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest4" doc:id="a7715549-0b66-4112-9e15-b713e2603c80" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="471b12f3-059e-4f95-b392-5b55322eed0c" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="request-to-papi-studentRegistration" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="adc7dec7-8c68-436c-88c0-9a5d6d073373" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_Request_configuration_papi" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;payload]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="2506e821-ca2d-4b44-89a3-b33c455b327d" >
+				<munit:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  "name": "Hemanth",&#10;  "address": "Hyderabad",&#10;  "mobile": "9848092134"&#10;}]' mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to studentRegistration" doc:id="361d043a-538f-4535-ab3a-a917568399f6" name="post:\studentRegistration:application\json:student-exp-api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="4df9d818-b41f-4d55-b600-0c35158a0f5d" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest5" doc:id="6b3fa47e-01d0-47ae-a973-b1e63aec7e6a" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="187735d0-6398-47ac-8aba-3b93a863213a" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="request-to-papi-courseEnrollment" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="eb0b7514-c5ac-4730-b657-6f2ceecbebfb" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_Request_configuration_papi" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;payload]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="7c1d4638-22ec-4426-b26d-5d6da04846b6" >
+				<munit:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  "studentId": "1",&#10;  "courseId": "C005"&#10;}]' mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to courseEnrollment" doc:id="c3981657-12ba-4cb5-a713-0527f6a5ce28" name="post:\courseEnrollment:application\json:student-exp-api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="05e14dea-2e57-4d23-8d35-fe53e8315e1c" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest6" doc:id="4755d8ca-5c86-4030-a649-309f8d35290e" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="21893c20-3584-4bd9-b034-79ff7d42a2e2" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="48de168b-d845-47c0-898c-4f487ae27135" name="student-exp-api-main"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="ebc25abc-a22b-4bd3-b835-61c25388a916" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest7" doc:id="1cd224a2-7280-4aea-a123-621a1f84ba0f" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="bb39fcbe-333f-4a2d-be1f-a4766a9032d3" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="6093b4c9-a46e-4ab7-91ab-c6f1754b4e02" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="f2337330-aceb-4ab1-a0c1-90947a75b57a" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest8" doc:id="2f515ba5-696e-489e-a963-24142c3db786" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="facdba1b-7f30-4b03-9180-afd8086f4fd0" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="a1948e52-6cf6-4cb0-a71a-d157055b7190" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="008e254e-2a6e-4a8b-9a16-f8d277af7b62" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest9" doc:id="d344af79-8636-4c21-925c-a088a512dbc6" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="740bf6bb-a658-4659-aade-d667d6a7ea4e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="42182599-2732-4898-9f71-61cee7e9d1df" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="6ed12bc4-6fa2-45e9-bd50-07807aebac22" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest10" doc:id="cedb561f-f6bc-4168-a4ee-2ff27bf8c131" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="653886a6-ddd5-4ebc-95f9-92b5d568d2b3" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="a943e058-6ddd-46c5-bebf-f2bcdf963f59" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="0467ef8d-8413-4e41-83f4-435f5e2d095c" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest11" doc:id="5d659272-bbd4-49e2-b806-b04445fcae03" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="8f3fafa4-38cd-4ca7-a53d-b863d9a6ab0b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="d7f81788-69a4-404d-9209-c7311688d6dd" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="571073c5-6bd4-43cf-b5a6-e71cf138fad5" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest12" doc:id="76e4073d-1dd1-4c78-9f62-6d5fab8f0203" description="Test" expectedErrorType="HTTP:BAD_GATEWAY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="16f4a304-43a3-4dda-84a5-31e74cac4ed5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_GATEWAY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="41fcf4fe-3f1b-4ffd-a14f-17ea8b3a4fa6" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="066d10f9-4982-485f-a32b-5c9d6857188e" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest13" doc:id="cf8366b7-93a7-4816-b6b1-382222ebbf24" description="Test" expectedErrorType="HTTP:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="cfbbdfed-cd58-4b9c-b69d-bff2320b790e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="1b5a218f-134b-4e6d-9fad-beeb93f4359b" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="1d212dc5-2f56-4cd2-853a-0ad81a9eb918" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest14" doc:id="2510d717-2308-4ce3-9f09-5e8200cd628f" description="Test" expectedErrorType="HTTP:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="435ce892-e09d-4461-9ad2-00bae08f35e6" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="7cef8fbb-b269-4b5b-b65b-5bf74f0f1077" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="b637a68a-014b-4276-85f7-1783dc9b602e" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="student-api-spec-test-suite-student-exp-api-mainTest15" doc:id="48a4fcff-be79-4e47-b096-b0f939961799" description="Test" expectedErrorType="HTTP:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="518b2f69-acd1-4705-b962-98c9e8f38d1a" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="student-exp-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to student-exp-api-main" doc:id="608bc9d0-8982-4727-919d-2770c4a2ddb8" name="student-exp-api-main" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="6a2a86f4-0d7b-42a4-9c74-60bb9e3063c0" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

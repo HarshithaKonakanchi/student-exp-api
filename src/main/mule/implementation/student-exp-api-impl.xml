@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="course-list-sub-flow" doc:id="f1ca495d-c3e1-48c6-8c25-273dff6b8051" >
+		<logger level="INFO" doc:name="start" doc:id="08f0c714-d338-4963-9806-c57472ce6b47" message='flow "course-list-sub-flow-e" started' />
+		<http:request method="POST" doc:name="request-to-sapi-courseList" doc:id="98dc715e-093d-4117-911c-aa5c51ed0156" config-ref="HTTP_Request_configuration_sapi" path="/courseList" responseTimeout="100000" >
+			<http:body ><![CDATA[#[%dw 2.0
+output text/plain
+---
+"select * from courses"]]]></http:body>
+		</http:request>
+		<logger level="INFO" doc:name="end" doc:id="0b157d2d-114a-4563-865e-1efb82d0268b" message='flow "course-list-sub-flow-e" ended'/>
+	</sub-flow>
+	<sub-flow name="student-registration-sub-flow" doc:id="755a0a75-a071-4af4-8ded-69761e27ab47" >
+		<logger level="INFO" doc:name="start" doc:id="a5866d97-e5a5-49a4-83d8-04d4c68811af" message='flow "student-registration-sub-flow-e" started'/>
+		<http:request method="POST" doc:name="request-to-papi-studentRegistration" doc:id="adc7dec7-8c68-436c-88c0-9a5d6d073373" config-ref="HTTP_Request_configuration_papi" path="/studentRegistration" responseTimeout="100000"/>
+		<logger level="INFO" doc:name="end" doc:id="601f3199-f6f1-4067-b08d-d043f298eaa9" message='flow "student-registration-sub-flow-e" ended'/>
+	</sub-flow>
+	<sub-flow name="course-Enrollment-sub-flow" doc:id="6cd9ac03-179e-486c-829c-a7129d83a975" >
+		<logger level="INFO" doc:name="start" doc:id="6e7f4061-944c-47c0-a43e-dad096987206" message='flow "course-Enrollment-sub-flow-e" started'/>
+		<http:request method="POST" doc:name="request-to-papi-courseEnrollment" doc:id="eb0b7514-c5ac-4730-b657-6f2ceecbebfb" config-ref="HTTP_Request_configuration_papi" path="/courseEnrollment" responseTimeout="100000"/>
+		<logger level="INFO" doc:name="end" doc:id="831cd877-caaa-47e1-924d-c9a4092e2350" message='flow "course-Enrollment-sub-flow-e" ended'/>
+	</sub-flow>
+	<sub-flow name="list-of-students-enrolled-sub-flow" doc:id="64efa840-6e10-4529-96ff-d1dbc37a16bb" >
+		<logger level="INFO" doc:name="start" doc:id="0367cfc2-e856-4276-ab40-b94826e59d83" message='flow "list-of-students-enrolled-sub-flow-e" started'/>
+		<http:request method="GET" doc:name="request-to-papi-listOfStudentsEnrolled" doc:id="60f4319d-b260-4350-82df-874c9ff96977" config-ref="HTTP_Request_configuration_papi" path='#["/listOfStudentsEnrolled/" ++ attributes.uriParams.courseId]' responseTimeout="100000">
+		</http:request>
+		<logger level="INFO" doc:name="end" doc:id="525d0d26-1e1b-4932-9b4a-7bea2b6ea57a" message='flow "list-of-students-enrolled-sub-flow-e" ended'/>
+	</sub-flow>
+	<sub-flow name="list-of-courses-enrolled-sub-flow" doc:id="24a04705-4e6c-428b-be1e-6b8e407ec431" >
+		<logger level="INFO" doc:name="start" doc:id="1a327a41-8020-4ebf-bef8-510e493ee489" message='flow "list-of-courses-enrolled-sub-flow-e" started'/>
+		<http:request method="GET" doc:name="request-to-papi-listOfCoursesEnrolled" doc:id="749c2be8-873b-4d19-b1be-6f5abc9f8ea2" config-ref="HTTP_Request_configuration_papi" path='#["/listOfCoursesEnrolled/" ++ attributes.uriParams.studentId]' responseTimeout="100000"/>
+		<logger level="INFO" doc:name="end" doc:id="487fc8b8-783e-4866-9f7a-918cdbc981dc" message='flow "list-of-courses-enrolled-sub-flow-e" ended'/>
+	</sub-flow>
+</mule>
